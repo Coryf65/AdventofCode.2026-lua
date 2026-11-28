@@ -40,4 +40,5 @@ luac.out
 *.hex
 
 # Advent of Code
-/inputs/*
+*/inputs/*
+*/puzzle.txt
