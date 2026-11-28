@@ -10,7 +10,9 @@ May skip on the part 2 sections and go back to other years if get get done soone
 > I don't include thus puzzle or the inputs as requested by the creators of [AoC](https://adventofcode.com/2026/about#faq_copying)
 
 ```
+/tools/ -> any tools for setting up files/directories
 /day#
-    /inputs
-    day#.lua
+    `/inputs` -> my test inputs
+    `day#.lua` -> source code
+    `puzzlue.txt` -> puzzle info
 ```
