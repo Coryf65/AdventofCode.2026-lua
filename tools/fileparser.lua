@@ -1,16 +1,22 @@
 -- file reading tool
 -- This will read text files and return values to be used in other lua scripts
 
-local fileparser = {}
+local file_parser = {}
 local open = io.open
 
-function fileparser.test()
+function file_parser.test()
     return "good"
 end
 
+local Separator = {
+    COMMA = ',',
+    NEWLINE = '\r\n',
+    SPACE = '+'
+}
+
 -- Reads the contents from a text file exactly as it is
 -- Returns: nil for file not found or the files contents as a string
-function fileparser.readtext(filepath)
+function file_parser.get_file_contents(filepath)
 
     local file = open(filepath, "rb")
     -- null file check
@@ -21,5 +27,27 @@ function fileparser.readtext(filepath)
     return contents
 end
 
+function file_parser.convert_text_to_table(text, separator)
+    local result = {}
+    local delim
+
+    if separator == "COMMA" then
+        delim = Separator.COMMA
+    elseif separator == "NEWLINE" then
+        delim = Separator.NEWLINE
+    elseif separator == "SPACE" then
+        delim = Separator.SPACE
+    else
+        error("`".. separator .. "` Is an Invalid separator. use `COMMA` or `NEWLINE` or `SPACE`")
+    end
+
+    for item in string.gmatch(text, "[^".. delim .. "]+") do
+        table.insert(result, item)
+    end
+
+    return result
+end
+
+
 -- lua module setup
-return fileparser
+return file_parser
