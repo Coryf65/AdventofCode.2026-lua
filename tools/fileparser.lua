@@ -27,6 +27,7 @@ function file_parser.get_file_contents(filepath)
     return contents
 end
 
+-- Reads text and converts by the separator and returns a table
 function file_parser.convert_text_to_table(text, separator)
     local result = {}
     local delim

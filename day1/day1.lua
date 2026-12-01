@@ -1,17 +1,17 @@
 -- Day 1
 
 package.path = package.path .. ";../tools/?.lua"
-local fp = require("fileparser")
+local fileparser = require("fileparser")
 
 print("Day 1 -> Dusty Shed")
 print()
 
 -- read a text file
-local contents = fp.get_file_contents("inputs/example.txt")
+local contents = fileparser.get_file_contents("inputs/example.txt")
 --print(contents)
 
 -- take contents and place into an table
-local lines = fp.convert_text_to_table(contents, "NEWLINE")
+local lines = fileparser.convert_text_to_table(contents, "NEWLINE")
 
 -- iterate and count occurences
 for index, line in ipairs(lines) do
