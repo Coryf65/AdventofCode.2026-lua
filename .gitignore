@@ -42,3 +42,6 @@ luac.out
 # Advent of Code
 */inputs/*
 */puzzle.txt
+
+# editor settings
+.vscode
