@@ -31,6 +31,7 @@ end
 function file_parser.convert_text_to_table(text, separator)
     local result = {}
     local delim
+    local pattern
 
     if separator == "COMMA" then
         delim = Separator.COMMA
@@ -42,7 +43,9 @@ function file_parser.convert_text_to_table(text, separator)
         error("`".. separator .. "` Is an Invalid separator. use `COMMA` or `NEWLINE` or `SPACE`")
     end
 
-    for item in string.gmatch(text, "[^".. delim .. "]+") do
+    pattern = "[^" .. delim .. "]+"
+
+    for item in string.gmatch(text, pattern) do
         table.insert(result, item)
     end
 
