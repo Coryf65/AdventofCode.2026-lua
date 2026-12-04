@@ -30,8 +30,8 @@ print("\nsorting...")
 local sorted = {}
 
 -- needs to be in a sortable list for the table.sort to work?
-for number, v in pairs(total_counts) do
-    table.insert(sorted, { number = number, count = v })
+for number, occurs in pairs(total_counts) do
+    table.insert(sorted, { number = tonumber(number), count = occurs })
 end
 
 -- sorting using a custom sort
@@ -42,11 +42,27 @@ table.sort(sorted, function(a, b)
     return a.count > b.count
 end)
 
+local top_three = {}
+
 -- debug output for me
-for _, entry in ipairs(sorted) do
-    print(entry.number .. ": " .. entry.count)
+for index, entry in ipairs(sorted) do
+    if index < 4 then
+        -- take the 3 most common numbers
+        table.insert(top_three, entry.number)
+    end
+    print(entry.number .. " : " .. entry.count)
 end
 
--- take the 3 most common numbers
+print("\ntop three: ")
+
+local answer = 0
 
 -- multiply them all together = answer
+for i = 1, #top_three do
+    print(top_three[i])
+    answer = answer + top_three[i]
+end
+
+print("\n~~~~~~ answer ~~~~~~")
+print(answer)
+print("~~~~~~~~~~~~~~~~~~~~")
