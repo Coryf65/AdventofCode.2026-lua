@@ -45,7 +45,8 @@ local function main(args)
     print("Day 1 ~~~~~~ Dusty Shed ~~~~~~")
 
     -- read a text file
-    local contents = fileparser.get_file_contents("day1/inputs/example.txt")
+    --local contents = fileparser.get_file_contents("day1/inputs/example.txt")
+    local contents = fileparser.get_file_contents("day1/inputs/part1.txt")
     -- take contents and place into an table
     local lines = fileparser.convert_text_to_table(contents, "NEWLINE")
 
