@@ -24,6 +24,7 @@ May skip on the part 2 sections and go back to other years if get get done soone
 - [Lua getting started guide](https://www.lua.org/start.html)
 - [Lua Binaries](https://luabinaries.sourceforge.net/)
 - [Lua Docs](https://www.lua.org/docs.html)
+- [Nicer Lua Docs](https://luadocs.com/docs/)
 - [Ref Manual](https://www.lua.org/manual/5.1/)
 
 ## Debugging in VS Code
