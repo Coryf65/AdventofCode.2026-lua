@@ -1,68 +1,96 @@
 #!/usr/bin/lua
 
 -- Day 1
-
 package.path = package.path .. ";tools/?.lua"
 local fileparser = require("fileparser")
 
-print("Day 1 ~~~~~~ Dusty Shed ~~~~~~")
+---Counts of each number from a given list of text
+---@param data string[] # a sequential list of numbers
+---@return table<string,integer> # a frequency map of the numbers found
+local function count_occurences(data)
 
--- read a text file
-local contents = fileparser.get_file_contents("day1/inputs/example.txt")
--- take contents and place into an table
-local lines = fileparser.convert_text_to_table(contents, "NEWLINE")
-
-print("\ncounting ...")
-
-local total_counts = {}
-
--- counting the occurences
-for _, value in pairs(lines) do
-    total_counts[value] = (total_counts[value] or 0) + 1
-end
-
--- debug output for me
-for number, r in pairs(total_counts) do
-    print(number .. ": " .. r)
-end
-
-print("\nsorting...")
-local sorted = {}
-
--- needs to be in a sortable list for the table.sort to work?
-for number, occurs in pairs(total_counts) do
-    table.insert(sorted, { number = tonumber(number), count = occurs })
-end
-
--- sorting using a custom sort
-table.sort(sorted, function(a, b)
-    if a.count == b.count then
-        return a.number < b.number
+    local result = {}
+    -- counting the occurences
+    for _, value in pairs(data) do
+        result[value] = (result[value] or 0) + 1
     end
-    return a.count > b.count
-end)
+    return result
+end
 
-local top_three = {}
+---Sorts a table by the value eg: count
+---@param total_counts any
+---@return table # a sorted table from highest count to lowest count
+local function sort_table(total_counts)
+    local result = {}
 
--- debug output for me
-for index, entry in ipairs(sorted) do
-    if index < 4 then
-        -- take the 3 most common numbers
-        table.insert(top_three, entry.number)
+    -- needs to be in a sortable list for the table.sort to work?
+    for number, occurs in pairs(total_counts) do
+        table.insert(result, { number = tonumber(number), count = occurs })
     end
-    print(entry.number .. " : " .. entry.count)
+
+    -- sorting using a custom sort
+    table.sort(result, function(a, b)
+        if a.count == b.count then
+            return a.number < b.number
+        end
+        return a.count > b.count
+    end)
+
+    return result
 end
 
-print("\ntop three: ")
 
-local answer = 0
+-- main method
+local function main(args)
+    print("Day 1 ~~~~~~ Dusty Shed ~~~~~~")
 
--- multiply them all together = answer
-for i = 1, #top_three do
-    print(top_three[i])
-    answer = answer + top_three[i]
+    -- read a text file
+    local contents = fileparser.get_file_contents("day1/inputs/example.txt")
+    -- take contents and place into an table
+    local lines = fileparser.convert_text_to_table(contents, "NEWLINE")
+
+    print("\ncounting ...")
+    local total_counts = count_occurences(lines)
+
+    -- debug output for me
+    for number, occurce in pairs(total_counts) do
+        print(number .. ": " .. occurce)
+    end
+
+    print("\nsorting...")
+    local sorted = sort_table(total_counts)
+
+    local top_three = {}
+
+    -- debug output for me
+    for index, entry in ipairs(sorted) do
+        if index < 4 then
+            -- take the 3 most common numbers
+            table.insert(top_three, entry.number)
+        end
+        print(entry.number .. " : " .. entry.count)
+    end
+
+    print("\ntop three: ")
+
+    local answer = 1
+
+    -- multiply them all together = answer
+    for i = 1, #top_three do
+        print(top_three[i])
+        answer = answer * top_three[i]
+    end
+
+    print()
+    print("~~~~~~ answer ~~~~~~")
+    if answer == 186276 then
+        print("✓", answer)
+    else
+        --print("❌", answer, "❌")
+        print(answer)
+    end
+    print("~~~~~~~~~~~~~~~~~~~~")
 end
 
-print("\n~~~~~~ answer ~~~~~~")
-print(answer)
-print("~~~~~~~~~~~~~~~~~~~~")
+-- execute main method
+main(arg)
