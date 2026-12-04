@@ -25,3 +25,34 @@ May skip on the part 2 sections and go back to other years if get get done soone
 - [Lua Binaries](https://luabinaries.sourceforge.net/)
 - [Lua Docs](https://www.lua.org/docs.html)
 - [Ref Manual](https://www.lua.org/manual/5.1/)
+
+## Debugging in VS Code
+
+Install the `Lua Debug` extension by actboy168
+
+The local `.vscode/launch.json` is ignored by Git. If it is missing, create it
+with this configuration:
+
+```json
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Lua: Debug current file",
+            "type": "lua",
+            "request": "launch",
+            "program": "${file}",
+            "cwd": "${workspaceFolder}",
+            "luaVersion": "lua51",
+            "console": "integratedTerminal",
+            "stopOnEntry": true
+        }
+    ]
+}
+```
+
+> [!NOTE] 
+> On older Linux distributions, a recent Lua Debug extension may require a newer
+> glibc than the system provides. If the debugger does not start, check VS Code's
+> debug output for errors and try an older extension version or a build compatible
+> with your system.
