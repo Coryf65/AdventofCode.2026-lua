@@ -14,9 +14,11 @@ May skip on the part 2 sections and go back to other years if get get done soone
 ```
 /tools/ -> any tools for setting up files/directories
 /day#
-    `/inputs` -> my test inputs
+    `/inputs` -> my inputs
+        - `exmaple.txt` -> the example given to test with
+        - `part1.txt`   -> actual puzzle input
     `day#.lua` -> source code
-    `puzzlue.txt` -> puzzle info
+    `puzzle.txt` -> puzzle info
 ```
 
 ## Getting started with Lua
