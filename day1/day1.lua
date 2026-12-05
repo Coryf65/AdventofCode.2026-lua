@@ -1,8 +1,10 @@
 #!/usr/bin/lua
-
 -- Day 1
+
+-- lua setup and imports
 package.path = package.path .. ";tools/?.lua"
 local fileparser = require("fileparser")
+
 
 ---Counts of each number from a given list of text
 ---@param data string[] # a sequential list of numbers
