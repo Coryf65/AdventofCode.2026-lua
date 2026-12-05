@@ -27,6 +27,13 @@ May skip on the part 2 sections and go back to other years if get get done soone
 - [Nicer Lua Docs](https://luadocs.com/docs/)
 - [Ref Manual](https://www.lua.org/manual/5.1/)
 
+## Stars
+
+- [x] Day1
+- [ ] Day2
+- [ ] Day3
+- [ ] Day4
+
 ## Debugging in VS Code
 
 Install the `Lua Debug` extension by actboy168
