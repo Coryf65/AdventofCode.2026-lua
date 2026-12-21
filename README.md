@@ -2,9 +2,9 @@
 
 https://adventofcode.com/2026
 
-I am going to be usng and learning [Lua](https://www.lua.org/) as I am doing these puzzles for fun!
+I am going to be using and learning [Lua](https://www.lua.org/) as I am doing these puzzles for fun!
 
-May skip on the part 2 sections and go back to other years if get get done sooner.
+May skip on the part 2 sections and go back to other years if I'm done sooner.
 
 ## my layout
 
