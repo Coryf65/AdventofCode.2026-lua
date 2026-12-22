@@ -66,3 +66,6 @@ with this configuration:
 > glibc than the system provides. If the debugger does not start, check VS Code's
 > debug output for errors and try an older extension version or a build compatible
 > with your system.
+
+> [!note]
+> adding a shebang `#!/usr/bin/lua` breaks the lua debugger and the breakpoint placement
