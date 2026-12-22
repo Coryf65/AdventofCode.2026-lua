@@ -53,7 +53,7 @@ local function main(args)
     print("Day 2 ~~~~~~ Fulminating Farmland ~~~~~~")
 
     -- read text from file
-    local file = "day2/inputs/example1.txt"
+    local file = "day2/inputs/example2.txt"
     local contents = fileparser.get_file_contents(file)
 
     local answer = 0
@@ -75,7 +75,8 @@ local function main(args)
 
         print(i, char, pass)
 
-        if char == current_waypoint then
+        -- must match waypoint and travel at least a step, cannot count r if on r for some reason
+        if char == current_waypoint and travel_distance > 0 then
             print()
             print("!! at waypoint !!")
 
