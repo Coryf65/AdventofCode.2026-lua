@@ -53,7 +53,7 @@ local function main(args)
     print("Day 2 ~~~~~~ Fulminating Farmland ~~~~~~")
 
     -- read text from file
-    local file = "day2/inputs/example2.txt"
+    local file = "day2/inputs/part1.txt"
     local contents = fileparser.get_file_contents(file)
 
     local answer = 0

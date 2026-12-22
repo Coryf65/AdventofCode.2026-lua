@@ -32,7 +32,7 @@ May skip on the part 2 sections and go back to other years if I'm done sooner.
 ## Stars
 
 - [x] Day1
-- [ ] Day2
+- [x] Day2
 - [ ] Day3
 - [ ] Day4
 
