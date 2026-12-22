@@ -46,16 +46,6 @@ local function validate(input, answer)
     end
 end
 
--- returns current waypoint char
-local function get_waypoint()
-
-end
-
--- gets next char based on the current waypoint
-local function next_waypoint()
-
-end
-
 -- main method
 local function main(args)
 
@@ -84,13 +74,11 @@ local function main(args)
     while pass <= total_passes do
         local char = pattern:sub(i, i)
 
-        -- obbvb
         print(i, char, pass)
 
         if char == current_waypoint then
             print()
             print("!! at waypoint !!")
-            -- we need to count the travel distance from the last
 
             -- increment to next waypoint from input
             waypoint_index = waypoint_index + 1
@@ -114,7 +102,6 @@ local function main(args)
             i = 1
             pass = pass + 1
         end
-
         --print("total distance: ", total_distance)
     end
 
