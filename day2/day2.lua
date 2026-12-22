@@ -49,7 +49,7 @@ end
 -- main method
 local function main(args)
 
-    os.execute("clear")
+    os.execute("clear") -- this is for me and clearing the terminal, I am lazy
     print("Day 2 ~~~~~~ Fulminating Farmland ~~~~~~")
 
     -- read text from file
@@ -63,7 +63,6 @@ local function main(args)
     local pass = 1
     local i = 1
     local travel_distance = 0
-    local total_distance = 0
 
     -- position for the input
     local waypoint_index = 1
@@ -85,7 +84,7 @@ local function main(args)
             current_waypoint = contents:sub(waypoint_index, waypoint_index)
 
             -- set the total travel_distance
-            total_distance = total_distance + travel_distance
+            answer = answer + travel_distance
 
             -- reset the travel counter
             travel_distance = 1
@@ -102,12 +101,10 @@ local function main(args)
             i = 1
             pass = pass + 1
         end
-        --print("total distance: ", total_distance)
+        --print("total distance: ", answer)
     end
 
     print()
-
-    answer = total_distance
 
     print("\ngot the result of....")
 
