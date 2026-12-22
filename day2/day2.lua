@@ -5,6 +5,13 @@
 package.path = package.path .. ";tools/?.lua"
 local fileparser = require("fileparser")
 
+-- always starts at red for the very intial program
+-- then looks at the input `obbvb` takes the next char `b`
+-- walks the pattern until it finds the char
+-- return the count of chars it took to reach the "waypoint" the next char it wanted to find
+-- repeat until the input is done
+-- gather all waypoint numbers and add together for the final answer
+
 --- stupid test validations to make things a bit simple
 local function get_answer(input)
 
@@ -40,13 +47,22 @@ local function validate(input, answer)
     end
 end
 
+-- returns current waypoint char
+local function get_waypoint()
+
+end
+
+-- gets next char based on the current waypoint
+local function next_waypoint()
+
+end
 
 -- main method
 local function main(args)
     print("Day 2 ~~~~~~ Fulminating Farmland ~~~~~~")
 
     -- read text from file
-    local file = "day2/inputs/example5.txt"
+    local file = "day2/inputs/example1.txt"
     local contents = fileparser.get_file_contents(file)
 
     -- for the example / test inputs only! on the actual input it is one line with no answer
@@ -61,42 +77,50 @@ local function main(args)
     local total_passes = #contents
     local pass = 1
     local i = 1
+    local travel_distance = 0
+    local total_distance = 0
 
     -- position for the input
     local waypoint_index = 1
     -- current char waypoint
     local current_waypoint = contents:sub(waypoint_index,1)
 
+    -- always starts at 'r'
+    -- follows to next waypoint and counts total travel from last
+
     while pass <= total_passes do
         local char = pattern:sub(i, i)
+
+        print("next waypoint: ", current_waypoint)
         print(i, char, pass)
-        print(waypoint_index, current_waypoint)
-        i = i + 1
 
         if char == current_waypoint then 
-            print("current is the waypoint: ", char)
-            -- we need to count the travel distance from the last? need to check
+            print("at waypoint")
+            -- we need to count the travel distance from the last
+
+            -- increment to next char from input
+            waypoint_index = waypoint_index + 1
+            print("waypoint index: ", waypoint_index)
+            current_waypoint = contents:sub(waypoint_index, waypoint_index)
+        else 
+            travel_distance = travel_distance + 1
         end
+
+        -- increment the current char
+        i = i + 1
 
         if i > #pattern then
             i = 1
             pass = pass + 1
         end
+
+        total_distance = total_distance + travel_distance
     end
 
     print()
 
-    -- always starts at red for the very intial program
+    answer = total_distance
 
-    -- then looks at the input `obbvb` takes the next char `b`
-
-    -- walks the pattern until it finds the char
-
-    -- return the count of chars it took to reach the "waypoint" the next char it wanted to find
-
-    -- repeat until the input is done
-
-    -- gather all waypoint numbers and add together for the final answer
     print("\ngot the result of....")
 
     print("~~~~~~~~~~~~~~~~~~~~")
