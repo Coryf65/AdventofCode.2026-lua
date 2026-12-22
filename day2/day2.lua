@@ -65,13 +65,7 @@ local function main(args)
     local file = "day2/inputs/example1.txt"
     local contents = fileparser.get_file_contents(file)
 
-    -- for the example / test inputs only! on the actual input it is one line with no answer
-    -- line 1 = final answer
-    -- line 2 = puzzle input
     local answer = 0
-
-    -- have input for example `obbvb` "answer should be { 1, 3, 6, 1, 5 } for a final total = 16"
-
     -- forever repeating pattern of `roygbvroygbvroygbvroygbvroygbvroygbvroygbvroygbv`
     local pattern = "roygbv"
     local total_passes = #contents
@@ -84,14 +78,17 @@ local function main(args)
     local waypoint_index = 1
     -- current char waypoint
     local current_waypoint = contents:sub(waypoint_index,1)
+    -- used just for printing to output nice
+    local last_waypoint = current_waypoint
 
-    -- always starts at 'r'
-    -- follows to next waypoint and counts total travel from last
-
+    -- always starts at 'r' follows to next waypoint and counts total travel from last
     while pass <= total_passes do
         local char = pattern:sub(i, i)
 
-        print("next waypoint: ", current_waypoint)
+        if last_waypoint == current_waypoint then
+            print("current waypoint: ", current_waypoint)
+        end
+
         print(i, char, pass)
 
         if char == current_waypoint then 
@@ -101,19 +98,23 @@ local function main(args)
             -- increment to next char from input
             waypoint_index = waypoint_index + 1
             print("waypoint index: ", waypoint_index)
+            last_waypoint = current_waypoint
             current_waypoint = contents:sub(waypoint_index, waypoint_index)
-        else 
+        else
+            -- need to reset after I count
             travel_distance = travel_distance + 1
         end
 
         -- increment the current char
         i = i + 1
 
+        -- restart the pattern
         if i > #pattern then
             i = 1
             pass = pass + 1
         end
 
+        -- trying to count the steps for the answer
         total_distance = total_distance + travel_distance
     end
 
