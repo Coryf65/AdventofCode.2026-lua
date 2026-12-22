@@ -1,4 +1,3 @@
-#!/usr/bin/lua
 -- Day 2
 
 -- lua setup and imports
@@ -59,6 +58,8 @@ end
 
 -- main method
 local function main(args)
+
+    os.execute("clear")
     print("Day 2 ~~~~~~ Fulminating Farmland ~~~~~~")
 
     -- read text from file
@@ -78,28 +79,28 @@ local function main(args)
     local waypoint_index = 1
     -- current char waypoint
     local current_waypoint = contents:sub(waypoint_index,1)
-    -- used just for printing to output nice
-    local last_waypoint = current_waypoint
 
     -- always starts at 'r' follows to next waypoint and counts total travel from last
     while pass <= total_passes do
         local char = pattern:sub(i, i)
 
-        if last_waypoint == current_waypoint then
-            print("current waypoint: ", current_waypoint)
-        end
-
+        -- obbvb
         print(i, char, pass)
 
-        if char == current_waypoint then 
-            print("at waypoint")
+        if char == current_waypoint then
+            print()
+            print("!! at waypoint !!")
             -- we need to count the travel distance from the last
 
-            -- increment to next char from input
+            -- increment to next waypoint from input
             waypoint_index = waypoint_index + 1
-            print("waypoint index: ", waypoint_index)
-            last_waypoint = current_waypoint
             current_waypoint = contents:sub(waypoint_index, waypoint_index)
+
+            -- set the total travel_distance
+            total_distance = total_distance + travel_distance
+
+            -- reset the travel counter
+            travel_distance = 1
         else
             -- need to reset after I count
             travel_distance = travel_distance + 1
@@ -114,8 +115,7 @@ local function main(args)
             pass = pass + 1
         end
 
-        -- trying to count the steps for the answer
-        total_distance = total_distance + travel_distance
+        --print("total distance: ", total_distance)
     end
 
     print()
